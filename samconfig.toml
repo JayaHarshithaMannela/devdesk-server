@@ -1,0 +1,13 @@
+version = 0.1
+
+[default.deploy.parameters]
+stack_name = "devdesk-backend"
+resolve_s3 = true
+s3_prefix = "devdesk-backend"
+confirm_changeset = true
+capabilities = "CAPABILITY_IAM"
+parameter_overrides = "GroqModel=\"llama-3.3-70b-versatile\" GroqSecretName=\"devdesk/groq\""
+image_repositories = []
+
+[default.global.parameters]
+region = "ap-south-1"

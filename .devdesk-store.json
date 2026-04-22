@@ -1,0 +1,191 @@
+{
+  "projects": [
+    {
+      "id": "ddos-3422d0fee7",
+      "ownerId": "user-1776668071091",
+      "workspaceId": "ddos-3422d0fee7",
+      "name": "ddos",
+      "description": "",
+      "repoUrl": "",
+      "packageManager": "unknown",
+      "metadata": {
+        "workspaceName": "ddos",
+        "workspaceId": "ddos-3422d0fee7",
+        "projectName": "ddos",
+        "description": "",
+        "packageManager": "unknown",
+        "repoUrl": ""
+      },
+      "selectedPaths": [
+        "README.md",
+        "README.MD",
+        "multiclass/model_multi_final.py"
+      ],
+      "files": [
+        {
+          "path": "README.md",
+          "content": "# 🚀 Multiclass DDoS Attack Detection using LSTM\n\n## 📌 Overview\n\nThis project implements a **Multiclass Network Intrusion Detection System** using a **Long Short-Term Memory (LSTM)** deep learning model.\n\nIt classifies network traffic into multiple categories such as:\n\n* Benign traffic\n* Various DDoS attack types\n\nThe system includes:\n\n* Model training\n* Random sample prediction\n* Comprehensive evaluation\n* Performance metrics analysis\n\n---\n\n## 🎯 Features\n\n* ✅ Multiclass classification using LSTM\n* ✅ Automated preprocessing and scaling\n* ✅ Model saving and reuse\n* ✅ Random sample prediction\n* ✅ Detailed evaluation metrics\n* ✅ Class-wise performance analysis\n* ✅ Modular code structure\n\n---\n\n## 📊 Dataset\n\nThis project uses the **CIC-DDoS2019 Dataset**.\n\n🔗 https://cicresearch.ca//CICDataset/CICDDoS2019/\n\n### 📌 Description\n\n* Real-world network traffic\n* Includes multiple DDoS attacks:\n\n  * SYN Flood\n  * UDP Flood\n  * LDAP\n  * DNS\n  * NetBIOS\n  * SNMP\n  * MSSQL\n* Includes **benign traffic**\n\n---\n\n## ⚙️ Preprocessing\n\n* Cleaned dataset\n* Removed inconsistencies\n* Converted into multiclass format\n\nSaved as:\n\n```\ndata/multiclass_dataset.csv\n```\n\n---\n\n## 📂 Project Structure\n\n```\nddos-detection-lstm/\n│\n├── data/\n│   ├── multiclass_dataset.csv\n│   └── test_dataset.csv\n│\n├── model/\n│   ├── multiclass_model.keras\n│   └── multiclass_scaler.pkl\n│\n├── results/\n│   ├── confusion_matrix.png\n│   ├── roc_curve.png\n│   └── precision_recall_curve.png\n│\n├── train.py\n├── prediction.py\n├── evaluation.py\n├── evaluation_vis.py\n└── README.md\n```\n\n---\n\n## ⚙️ Installation\n\n### 1️⃣ Clone Repository\n\n```bash\ngit clone https://github.com/JayaHarshithaMannela/ddos-detection-lstm.git\ncd ddos-detection-lstm\n```\n\n### 2️⃣ Install Dependencies\n\n```bash\npip install pandas numpy scikit-learn tensorflow joblib matplotlib\n```\n\n---\n\n## 🧠 Model Architecture\n\n* LSTM (64 units, return_sequences=True)\n* Dropout (0.2)\n* LSTM (32 units)\n* Dropout (0.2)\n* Dense (Softmax output layer)\n\n---\n\n## ▶️ Usage\n\n### 🔹 Train Model\n\n```bash\npython train.py\n```\n\nThis will:\n\n* Train the LSTM model\n* Save model & scaler\n* Generate test dataset\n\n---\n\n### 🔹 Run Prediction\n\n```bash\npython prediction.py\n```\n\nOutputs:\n\n* Actual class\n* Predicted class\n* Confidence score\n* Class probabilities\n\n---\n\n### 🔹 Evaluate Model\n\n```bash\npython evaluation.py\n```\n\nOutputs:\n\n* Accuracy\n* Precision (Macro & Weighted)\n* Recall (Macro & Weighted)\n* F1 Score (Macro & Weighted)\n* ROC-AUC\n* Confusion Matrix\n* Cohen Kappa Score\n* MCC (Matthews Correlation Coefficient)\n* Log Loss\n* Class-wise Accuracy\n* Saved graphs in `results/`\n\n---\n\n### 📊 Visualization Outputs\n\nThe evaluation process includes graphical analysis to better understand model performance.\n\nThe following graphs are generated:\n\n* Confusion Matrix Heatmap\n* ROC Curve (One-vs-Rest for multiclass)\n* Precision-Recall Curve\n\n📁 All graphs are automatically saved in the `results/` folder.\n\nThese visualizations are especially useful for analyzing performance on imbalanced datasets.\n\n---\n\n### 📊 Visualization Script\n\nA separate script is provided for generating only visual outputs:\n\n```bash\npython evaluation_vis.py\n```\n\nThis script:\n\n* Loads the trained model and test dataset\n* Generates performance graphs\n* Saves them in the `results/` directory\n\n---\n\n## 📈 Evaluation Metrics\n\nThe model is evaluated using:\n\n* Accuracy\n* Precision\n* Recall\n* F1 Score\n* ROC-AUC\n* Confusion Matrix\n* Cohen Kappa Score\n* Matthews Correlation Coefficient\n* Log Loss\n\n---\n\n## 📊 Results\n\n*(Update after running evaluation)*\n\n| Metric    | Value |\n| --------- | ----- |\n| Accuracy  | XX    |\n| Precision | XX    |\n| Recall    | XX    |\n| F1 Score  | XX    |\n| ROC-AUC   | XX    |\n\n---\n\n## ⚠️ Important Note\n\nThe dataset may be **imbalanced**, which can lead to:\n\n* High overall accuracy\n* Poor performance on minority classes\n\n👉 Always check:\n\n* Class-wise accuracy\n* Precision & Recall per class\n\n---\n\n## 🚀 Future Improvements\n\n* Apply SMOTE for class balancing\n* Hyperparameter tuning\n* Real-time intrusion detection system\n* Deployment using Flask / FastAPI\n* Integration with IoT systems\n\n---\n\n## 🧑‍💻 Author\n\n**Jaya Harshitha Mannela**\nB.Tech CSE (AIML)\n\n---\n\n## ⭐ Acknowledgment\n\nDeveloped for academic and research purposes in:\n\n* Cybersecurity\n* Machine Learning\n\n---\n\n## 📌 License\n\nFree to use for educational purposes.\n\n"
+        },
+        {
+          "path": "README.MD",
+          "content": "# 🚀 Multiclass DDoS Attack Detection using LSTM\n\n## 📌 Overview\n\nThis project implements a **Multiclass Network Intrusion Detection System** using a **Long Short-Term Memory (LSTM)** deep learning model.\n\nIt classifies network traffic into multiple categories such as:\n\n* Benign traffic\n* Various DDoS attack types\n\nThe system includes:\n\n* Model training\n* Random sample prediction\n* Comprehensive evaluation\n* Performance metrics analysis\n\n---\n\n## 🎯 Features\n\n* ✅ Multiclass classification using LSTM\n* ✅ Automated preprocessing and scaling\n* ✅ Model saving and reuse\n* ✅ Random sample prediction\n* ✅ Detailed evaluation metrics\n* ✅ Class-wise performance analysis\n* ✅ Modular code structure\n\n---\n\n## 📊 Dataset\n\nThis project uses the **CIC-DDoS2019 Dataset**.\n\n🔗 https://cicresearch.ca//CICDataset/CICDDoS2019/\n\n### 📌 Description\n\n* Real-world network traffic\n* Includes multiple DDoS attacks:\n\n  * SYN Flood\n  * UDP Flood\n  * LDAP\n  * DNS\n  * NetBIOS\n  * SNMP\n  * MSSQL\n* Includes **benign traffic**\n\n---\n\n## ⚙️ Preprocessing\n\n* Cleaned dataset\n* Removed inconsistencies\n* Converted into multiclass format\n\nSaved as:\n\n```\ndata/multiclass_dataset.csv\n```\n\n---\n\n## 📂 Project Structure\n\n```\nddos-detection-lstm/\n│\n├── data/\n│   ├── multiclass_dataset.csv\n│   └── test_dataset.csv\n│\n├── model/\n│   ├── multiclass_model.keras\n│   └── multiclass_scaler.pkl\n│\n├── results/\n│   ├── confusion_matrix.png\n│   ├── roc_curve.png\n│   └── precision_recall_curve.png\n│\n├── train.py\n├── prediction.py\n├── evaluation.py\n├── evaluation_vis.py\n└── README.md\n```\n\n---\n\n## ⚙️ Installation\n\n### 1️⃣ Clone Repository\n\n```bash\ngit clone https://github.com/JayaHarshithaMannela/ddos-detection-lstm.git\ncd ddos-detection-lstm\n```\n\n### 2️⃣ Install Dependencies\n\n```bash\npip install pandas numpy scikit-learn tensorflow joblib matplotlib\n```\n\n---\n\n## 🧠 Model Architecture\n\n* LSTM (64 units, return_sequences=True)\n* Dropout (0.2)\n* LSTM (32 units)\n* Dropout (0.2)\n* Dense (Softmax output layer)\n\n---\n\n## ▶️ Usage\n\n### 🔹 Train Model\n\n```bash\npython train.py\n```\n\nThis will:\n\n* Train the LSTM model\n* Save model & scaler\n* Generate test dataset\n\n---\n\n### 🔹 Run Prediction\n\n```bash\npython prediction.py\n```\n\nOutputs:\n\n* Actual class\n* Predicted class\n* Confidence score\n* Class probabilities\n\n---\n\n### 🔹 Evaluate Model\n\n```bash\npython evaluation.py\n```\n\nOutputs:\n\n* Accuracy\n* Precision (Macro & Weighted)\n* Recall (Macro & Weighted)\n* F1 Score (Macro & Weighted)\n* ROC-AUC\n* Confusion Matrix\n* Cohen Kappa Score\n* MCC (Matthews Correlation Coefficient)\n* Log Loss\n* Class-wise Accuracy\n* Saved graphs in `results/`\n\n---\n\n### 📊 Visualization Outputs\n\nThe evaluation process includes graphical analysis to better understand model performance.\n\nThe following graphs are generated:\n\n* Confusion Matrix Heatmap\n* ROC Curve (One-vs-Rest for multiclass)\n* Precision-Recall Curve\n\n📁 All graphs are automatically saved in the `results/` folder.\n\nThese visualizations are especially useful for analyzing performance on imbalanced datasets.\n\n---\n\n### 📊 Visualization Script\n\nA separate script is provided for generating only visual outputs:\n\n```bash\npython evaluation_vis.py\n```\n\nThis script:\n\n* Loads the trained model and test dataset\n* Generates performance graphs\n* Saves them in the `results/` directory\n\n---\n\n## 📈 Evaluation Metrics\n\nThe model is evaluated using:\n\n* Accuracy\n* Precision\n* Recall\n* F1 Score\n* ROC-AUC\n* Confusion Matrix\n* Cohen Kappa Score\n* Matthews Correlation Coefficient\n* Log Loss\n\n---\n\n## 📊 Results\n\n*(Update after running evaluation)*\n\n| Metric    | Value |\n| --------- | ----- |\n| Accuracy  | XX    |\n| Precision | XX    |\n| Recall    | XX    |\n| F1 Score  | XX    |\n| ROC-AUC   | XX    |\n\n---\n\n## ⚠️ Important Note\n\nThe dataset may be **imbalanced**, which can lead to:\n\n* High overall accuracy\n* Poor performance on minority classes\n\n👉 Always check:\n\n* Class-wise accuracy\n* Precision & Recall per class\n\n---\n\n## 🚀 Future Improvements\n\n* Apply SMOTE for class balancing\n* Hyperparameter tuning\n* Real-time intrusion detection system\n* Deployment using Flask / FastAPI\n* Integration with IoT systems\n\n---\n\n## 🧑‍💻 Author\n\n**Jaya Harshitha Mannela**\nB.Tech CSE (AIML)\n\n---\n\n## ⭐ Acknowledgment\n\nDeveloped for academic and research purposes in:\n\n* Cybersecurity\n* Machine Learning\n\n---\n\n## 📌 License\n\nFree to use for educational purposes.\n\n"
+        },
+        {
+          "path": "multiclass/model_multi_final.py",
+          "content": "import pandas as pd\nimport numpy as np\nimport os\nimport joblib\n\nfrom sklearn.model_selection import train_test_split\nfrom sklearn.preprocessing import StandardScaler\nfrom sklearn.metrics import classification_report, confusion_matrix\n\nfrom tensorflow.keras.models import Sequential\nfrom tensorflow.keras.layers import LSTM, Dense, Dropout\n\n# ---------------- LOAD DATA ----------------\nprint(\"Loading dataset...\")\ndf = pd.read_csv(\"data/multiclass_dataset.csv\")\n\nprint(\"Dataset shape:\", df.shape)\n\n# ---------------- SPLIT FEATURES & LABEL ----------------\nX = df.drop(\"Label\", axis=1)\ny = df[\"Label\"]\n\n# ---------------- TRAIN / VAL / TEST SPLIT ----------------\nX_train, X_temp, y_train, y_temp = train_test_split(\n    X, y,\n    test_size=0.3,\n    stratify=y,\n    random_state=42\n)\n\nX_val, X_test, y_val, y_test = train_test_split(\n    X_temp, y_temp,\n    test_size=0.5,\n    stratify=y_temp,\n    random_state=42\n)\n\nprint(\"Train:\", X_train.shape)\nprint(\"Validation:\", X_val.shape)\nprint(\"Test:\", X_test.shape)\n\n# ---------------- SAVE TEST DATASET ----------------\ntest_df = pd.DataFrame(X_test, columns=X.columns)\ntest_df[\"Label\"] = y_test.values\n\nos.makedirs(\"data\", exist_ok=True)\ntest_df.to_csv(\"data/test_dataset.csv\", index=False)\n\nprint(\"Test dataset saved at data/test_dataset.csv\")\n\n# ---------------- SCALING ----------------\nscaler = StandardScaler()\n\nX_train = scaler.fit_transform(X_train)\nX_val = scaler.transform(X_val)\nX_test = scaler.transform(X_test)\n\n# Save scaler\nos.makedirs(\"model\", exist_ok=True)\njoblib.dump(scaler, \"model/multiclass_scaler.pkl\")\n\n# ---------------- RESHAPE FOR LSTM ----------------\nX_train = X_train.reshape((X_train.shape[0], 1, X_train.shape[1]))\nX_val = X_val.reshape((X_val.shape[0], 1, X_val.shape[1]))\nX_test = X_test.reshape((X_test.shape[0], 1, X_test.shape[1]))\n\n# ---------------- NUMBER OF CLASSES ----------------\nnum_classes = len(np.unique(y))\nprint(\"Number of classes:\", num_classes)\n\n# ---------------- BUILD MODEL ----------------\nmodel = Sequential([\n    LSTM(64, return_sequences=True, input_shape=(1, X_train.shape[2])),\n    Dropout(0.2),\n    LSTM(32),\n    Dropout(0.2),\n    Dense(num_classes, activation='softmax')\n])\n\nmodel.compile(\n    optimizer='adam',\n    loss='sparse_categorical_crossentropy',\n    metrics=['accuracy']\n)\n\nmodel.summary()\n\n# ---------------- TRAIN ----------------\nprint(\"Training model...\")\n\nhistory = model.fit(\n    X_train, y_train,\n    epochs=5,\n    batch_size=512,\n    validation_data=(X_val, y_val)\n)\n\n# ---------------- EVALUATE ----------------\nprint(\"Evaluating model...\")\n\nloss, acc = model.evaluate(X_test, y_test)\nprint(\"Test Accuracy:\", acc)\n\n# ---------------- PREDICTIONS ----------------\ny_pred_probs = model.predict(X_test)\ny_pred = np.argmax(y_pred_probs, axis=1)\n\nprint(\"\\nClassification Report:\")\nprint(classification_report(y_test, y_pred))\n\n# ---------------- CONFUSION MATRIX ----------------\ncm = confusion_matrix(y_test, y_pred)\n\nprint(\"\\nConfusion Matrix:\")\nprint(cm)\n\n# ---------------- CLASS-WISE ACCURACY ----------------\nprint(\"\\nClass-wise Accuracy:\")\n\nclass_accuracy = cm.diagonal() / cm.sum(axis=1)\n\nlabels = np.unique(y_test)\n\nfor label, acc in zip(labels, class_accuracy):\n    print(f\"Class {label} Accuracy: {acc:.4f}\")\n\n# ---------------- SAVE MODEL ----------------\nmodel.save(\"model/multiclass_model.keras\")\n\nprint(\"\\nModel saved at model/multiclass_model.keras\")\nprint(\"Scaler saved at model/multiclass_scaler.pkl\")\n\n"
+        }
+      ],
+      "createdAt": "2026-04-20T06:55:29.009Z",
+      "updatedAt": "2026-04-20T06:55:29.009Z"
+    },
+    {
+      "id": "project-df6793d2c1",
+      "ownerId": "user-1776668071091",
+      "workspaceId": "project-df6793d2c1",
+      "name": "project",
+      "description": "",
+      "repoUrl": "",
+      "packageManager": "unknown",
+      "metadata": {
+        "workspaceName": "project",
+        "workspaceId": "project-df6793d2c1",
+        "projectName": "project",
+        "description": "",
+        "packageManager": "unknown",
+        "repoUrl": ""
+      },
+      "selectedPaths": [
+        "README.md",
+        "README.MD",
+        "templates/add.html"
+      ],
+      "files": [
+        {
+          "path": "README.md",
+          "content": "# Student Assignment Tracker 📚\n\nA simple Flask app to track your college assignments. Add, edit, delete, and see which assignments are due soon!\n\n## Features\n\n- User login and registration\n- Add new assignments\n- Edit existing assignments\n- Delete assignments\n- See warnings when deadline is within 2 days\n- Mark assignments as overdue if past deadline\n- Set priority levels (Low, Normal, High)\n- See other students taking the same subject\n- Dashboard with stats (total, pending, overdue)\n- Daily motivational messages\n- Secure password hashing\n\n## New Features Added\n\n- **Login System**: Create account and login securely\n- **Priority Levels**: Mark assignments as High, Normal, or Low priority\n- **Status Tracking**: See if assignments are overdue or on track\n- **Dashboard Stats**: Quick view of your assignment status\n- **User-Specific**: Each student sees only their assignments\n\n## Setup & Run\n\n### Step 1: Install Python\nMake sure you have Python 3 installed. Check with:\n```bash\npython3 --version\n```\n\n### Step 2: Install Dependencies\nGo to the project folder and install Flask:\n```bash\ncd /Users/harshitha/Desktop/project\npip install -r requirements.txt\n```\n\nOr install manually:\n```bash\npip install Flask\n```\n\n### Step 3: Run the App\n```bash\npython3 app.py\n```\n\nYou should see something like:\n```\n * Running on http://127.0.0.1:5000\n```\n\n### Step 4: Open in Browser\nOpen your web browser and go to:\n```\nhttp://localhost:5000\n```\n\n### Step 5: Create Account\n1. Click \"Register here\" on login page\n2. Create a username, email, and password\n3. Login with your credentials\n4. Start adding assignments!\n\n## How It Works\n\n- **Authentication**: Users register and login with username/password\n- **Database**: Uses SQLite (automatically creates `assignments.db`)\n- **Storage**: All data is saved locally on your computer\n- **Deadline Alert**: Shows \"Due Soon\" if within 2 days\n- **Overdue Alert**: Shows \"Overdue!\" if deadline passed\n- **Priority Levels**: Mark assignments as High/Normal/Low\n- **Subject Matching**: Shows other students working on the same subject\n- **User Isolation**: Each student only sees their own assignments\n\n## Project Files\n\n```\nproject/\n├── app.py                 # Main Flask app (all the logic)\n├── requirements.txt       # Python packages needed\n├── assignments.db         # Database (created automatically)\n└── templates/\n    ├── index.html         # Main page with assignment list\n    ├── add.html          # Form to add new assignment\n    └── edit.html         # Form to edit assignment\n```\n\n## Notes\n\n- Assignments are stored in `assignments.db` which is created when you first run the app\n- The database is local, so it only exists on your computer\n- No internet connection needed after setup\n- To reset everything, just delete `assignments.db` and run the app again\n\n## Troubleshooting\n\n**\"ModuleNotFoundError: No module named 'flask'\"**\n- Run: `pip install Flask`\n\n**Port 5000 already in use**\n- Edit line in `app.py`: `app.run(debug=True, port=5001)` (change to different port)\n\n**Database errors**\n- Delete `assignments.db` and restart the app\n\nHave fun tracking your assignments! 🚀\n"
+        },
+        {
+          "path": "README.MD",
+          "content": "# Student Assignment Tracker 📚\n\nA simple Flask app to track your college assignments. Add, edit, delete, and see which assignments are due soon!\n\n## Features\n\n- User login and registration\n- Add new assignments\n- Edit existing assignments\n- Delete assignments\n- See warnings when deadline is within 2 days\n- Mark assignments as overdue if past deadline\n- Set priority levels (Low, Normal, High)\n- See other students taking the same subject\n- Dashboard with stats (total, pending, overdue)\n- Daily motivational messages\n- Secure password hashing\n\n## New Features Added\n\n- **Login System**: Create account and login securely\n- **Priority Levels**: Mark assignments as High, Normal, or Low priority\n- **Status Tracking**: See if assignments are overdue or on track\n- **Dashboard Stats**: Quick view of your assignment status\n- **User-Specific**: Each student sees only their assignments\n\n## Setup & Run\n\n### Step 1: Install Python\nMake sure you have Python 3 installed. Check with:\n```bash\npython3 --version\n```\n\n### Step 2: Install Dependencies\nGo to the project folder and install Flask:\n```bash\ncd /Users/harshitha/Desktop/project\npip install -r requirements.txt\n```\n\nOr install manually:\n```bash\npip install Flask\n```\n\n### Step 3: Run the App\n```bash\npython3 app.py\n```\n\nYou should see something like:\n```\n * Running on http://127.0.0.1:5000\n```\n\n### Step 4: Open in Browser\nOpen your web browser and go to:\n```\nhttp://localhost:5000\n```\n\n### Step 5: Create Account\n1. Click \"Register here\" on login page\n2. Create a username, email, and password\n3. Login with your credentials\n4. Start adding assignments!\n\n## How It Works\n\n- **Authentication**: Users register and login with username/password\n- **Database**: Uses SQLite (automatically creates `assignments.db`)\n- **Storage**: All data is saved locally on your computer\n- **Deadline Alert**: Shows \"Due Soon\" if within 2 days\n- **Overdue Alert**: Shows \"Overdue!\" if deadline passed\n- **Priority Levels**: Mark assignments as High/Normal/Low\n- **Subject Matching**: Shows other students working on the same subject\n- **User Isolation**: Each student only sees their own assignments\n\n## Project Files\n\n```\nproject/\n├── app.py                 # Main Flask app (all the logic)\n├── requirements.txt       # Python packages needed\n├── assignments.db         # Database (created automatically)\n└── templates/\n    ├── index.html         # Main page with assignment list\n    ├── add.html          # Form to add new assignment\n    └── edit.html         # Form to edit assignment\n```\n\n## Notes\n\n- Assignments are stored in `assignments.db` which is created when you first run the app\n- The database is local, so it only exists on your computer\n- No internet connection needed after setup\n- To reset everything, just delete `assignments.db` and run the app again\n\n## Troubleshooting\n\n**\"ModuleNotFoundError: No module named 'flask'\"**\n- Run: `pip install Flask`\n\n**Port 5000 already in use**\n- Edit line in `app.py`: `app.run(debug=True, port=5001)` (change to different port)\n\n**Database errors**\n- Delete `assignments.db` and restart the app\n\nHave fun tracking your assignments! 🚀\n"
+        },
+        {
+          "path": "templates/add.html",
+          "content": "<!DOCTYPE html>\n<html>\n<head>\n    <title>Add Assignment</title>\n    <style>\n        :root { --teal:#0f766e; --teal-dark:#0b5f59; --cream:#f6ecd7; --border:#d8e3df; }\n        body { font-family: Arial, sans-serif; background: linear-gradient(180deg, #eef7f5 0%, #fbf7ee 100%); margin: 0; padding: 20px; }\n        .navbar { background: var(--teal); padding: 15px 20px; color: white; margin-bottom: 20px; border-radius: 12px; box-shadow: 0 2px 10px rgba(0,0,0,.12); display:flex; align-items:center; gap:12px; }\n        .navbar img { height: 56px; width:auto; background:transparent; border-radius:0; padding:0; }\n        .container { max-width: 600px; margin: 0 auto; background-color: white; padding: 30px; border-radius: 16px; box-shadow: 0 8px 22px rgba(15,118,110,.08); border:1px solid var(--border); }\n        h1 { color: var(--teal-dark); text-align: center; }\n        .form-group { margin-bottom: 18px; }\n        label { display: block; margin-bottom: 5px; font-weight: bold; color: #24423f; }\n        input[type=\"text\"], input[type=\"date\"], textarea, select { width: 100%; padding: 12px; border: 1px solid var(--border); border-radius: 10px; box-sizing: border-box; font-family: Arial, sans-serif; }\n        textarea { resize: vertical; min-height: 100px; }\n        input:focus, textarea:focus, select:focus { outline: none; border-color: var(--teal); box-shadow: 0 0 0 3px rgba(15,118,110,.12); }\n        .btn-group { display: flex; gap: 10px; margin-top: 30px; }\n        .btn-submit { flex: 1; background-color: var(--teal); color: white; padding: 12px; border: none; border-radius: 10px; cursor: pointer; font-size: 16px; font-weight: bold; }\n        .btn-submit:hover { background-color: var(--teal-dark); }\n        .btn-cancel { flex: 1; background-color: #7b8a86; color: white; padding: 12px; text-decoration: none; text-align: center; border-radius: 10px; cursor: pointer; font-size: 16px; }\n        .btn-cancel:hover { background-color: #64716d; }\n    </style>\n</head>\n<body>\n    <div class=\"navbar\">\n        <img src=\"/static/gitam.png\" alt=\"GITAM Logo\">\n        <div><strong>GITAM University - Assignment Tracker</strong></div>\n    </div>\n    \n    <div class=\"container\">\n        <h1>Add New Assignment</h1>\n        \n        <form method=\"POST\">\n            <div class=\"form-group\">\n                <label for=\"title\">Assignment Title *</label>\n                <input type=\"text\" id=\"title\" name=\"title\" placeholder=\"e.g., Math Project\" required>\n            </div>\n            \n            <div class=\"form-group\">\n                <label for=\"subject\">Subject *</label>\n                <input type=\"text\" id=\"subject\" name=\"subject\" placeholder=\"e.g., Math, Science, History\" required>\n            </div>\n            \n            <div class=\"form-group\">\n                <label for=\"description\">Description</label>\n                <textarea id=\"description\" name=\"description\" placeholder=\"What's this assignment about?\"></textarea>\n            </div>\n            \n            <div class=\"form-group\">\n                <label for=\"deadline\">Deadline *</label>\n                <input type=\"date\" id=\"deadline\" name=\"deadline\" required>\n            </div>\n            \n            <div class=\"form-group\">\n                <label for=\"priority\">Priority</label>\n                <select id=\"priority\" name=\"priority\">\n                    <option value=\"low\">Low</option>\n                    <option value=\"normal\" selected>Normal</option>\n                    <option value=\"high\">High</option>\n                </select>\n            </div>\n            \n            <div class=\"btn-group\">\n                <button type=\"submit\" class=\"btn-submit\">Add Assignment</button>\n                <a href=\"/\" class=\"btn-cancel\">Cancel</a>\n            </div>\n        </form>\n    </div>\n</body>\n</html>\n"
+        }
+      ],
+      "createdAt": "2026-04-20T07:16:05.402Z",
+      "updatedAt": "2026-04-20T07:16:48.882Z"
+    },
+    {
+      "id": "ws-local-123",
+      "ownerId": "user-1776683146230",
+      "workspaceId": "ws-local-123",
+      "name": "localdemo",
+      "description": "",
+      "metadata": {
+        "workspaceName": "localdemo"
+      },
+      "selectedPaths": [
+        "x.ts"
+      ],
+      "files": [
+        {
+          "path": "x.ts",
+          "content": "ok"
+        }
+      ],
+      "createdAt": "2026-04-20T11:05:46.256Z",
+      "updatedAt": "2026-04-20T11:05:46.256Z"
+    },
+    {
+      "id": "proj-1776704429159",
+      "ownerId": "user-1776704301296",
+      "name": "smart-irrigation-iot",
+      "description": "IoT system to automate watering plants based on soil moisture and weather data",
+      "createdAt": "2026-04-20T17:00:29.158Z",
+      "updatedAt": "2026-04-20T17:00:29.158Z"
+    },
+    {
+      "id": "proj-1776752278003",
+      "ownerId": "user-1776752277969",
+      "name": "step1-project-1776752278002",
+      "description": "step1 persistence smoke test",
+      "createdAt": "2026-04-21T06:17:58.003Z",
+      "updatedAt": "2026-04-21T06:17:58.003Z"
+    }
+  ],
+  "snapshots": [],
+  "users": [
+    {
+      "id": "user-1776613536087",
+      "email": "test-local3@example.com",
+      "passwordHash": "9cbbd76e3fc1b94c9277d7d2049bd3dc07fc74e88b4a9248ef733d4e1b4ee45b6dd85a4d2ce8c60702198f39d7945aa8d02aa3b3e78c84f3f974929639edf1ac",
+      "createdAt": "2026-04-19T15:45:36.087Z"
+    },
+    {
+      "id": "user-1776613569129",
+      "email": "mannelajayaharshitha123@gmail.com",
+      "passwordHash": "b9ba7bb2e7208f49ab85f6a8db80a5e7ab0669d7c5d2b7dd3bed5a41e15845fc0d496f914bbd079133891ab44772b746cdff63549998b61fdcd84e7b9e1d42e5",
+      "createdAt": "2026-04-19T15:46:09.129Z"
+    },
+    {
+      "id": "user-1776668071091",
+      "email": "jaya@gmail.com",
+      "passwordHash": "b9ba7bb2e7208f49ab85f6a8db80a5e7ab0669d7c5d2b7dd3bed5a41e15845fc0d496f914bbd079133891ab44772b746cdff63549998b61fdcd84e7b9e1d42e5",
+      "createdAt": "2026-04-20T06:54:31.091Z"
+    },
+    {
+      "id": "user-1776669394205",
+      "email": "mannela@gmail.com",
+      "passwordHash": "b9ba7bb2e7208f49ab85f6a8db80a5e7ab0669d7c5d2b7dd3bed5a41e15845fc0d496f914bbd079133891ab44772b746cdff63549998b61fdcd84e7b9e1d42e5",
+      "createdAt": "2026-04-20T07:16:34.205Z"
+    },
+    {
+      "id": "user-1776683146230",
+      "email": "local+1776683146@example.com",
+      "passwordHash": "02ffafd42d3ef3d3e9ec1b3bb66c8fbd0c82791131909f140c7c2c0b036ac767b919d0a8cd312d85cc3cc46151531b9816b3ef1c0e936d0262f1c67834acc51e",
+      "createdAt": "2026-04-20T11:05:46.230Z"
+    },
+    {
+      "id": "user-1776704301296",
+      "email": "test@gmail.com",
+      "passwordHash": "402f315465dd18e417b7ce7f19b73754a2ceff4923fb5a9f44e61750b27bfe70c7257dbd50c914033715f0ea502f4e4c3cb0e1caf638f10e81d04f204b3d35cc",
+      "createdAt": "2026-04-20T16:58:21.296Z"
+    },
+    {
+      "id": "user-1776752277969",
+      "email": "step1_1776752277920@example.com",
+      "passwordHash": "02ffafd42d3ef3d3e9ec1b3bb66c8fbd0c82791131909f140c7c2c0b036ac767b919d0a8cd312d85cc3cc46151531b9816b3ef1c0e936d0262f1c67834acc51e",
+      "createdAt": "2026-04-21T06:17:57.969Z"
+    },
+    {
+      "id": "user-1776784509373",
+      "email": "jmannela@gitam.in",
+      "passwordHash": "b9ba7bb2e7208f49ab85f6a8db80a5e7ab0669d7c5d2b7dd3bed5a41e15845fc0d496f914bbd079133891ab44772b746cdff63549998b61fdcd84e7b9e1d42e5",
+      "createdAt": "2026-04-21T15:15:09.373Z"
+    }
+  ],
+  "aiConversations": [
+    {
+      "projectId": "ddos-3422d0fee7",
+      "ownerId": "user-1776668071091",
+      "messages": [
+        {
+          "id": "user-1776752154381",
+          "role": "user",
+          "content": "Generate structured next tasks for this project.",
+          "mode": "tasks",
+          "createdAt": 1776752154381
+        },
+        {
+          "id": "ai-1776752154381",
+          "role": "ai",
+          "content": "## 📌 Current Tasks:\n- No tasks provided\n\n## 🚀 Next Steps:\n1. Create tasks for the project, such as training the LSTM model, making predictions, and evaluating the model's performance.\n2. Implement the tasks in the `train.py`, `prediction.py`, and `evaluation.py` files.\n\n## ⚠️ Gaps Identified:\n- No confirmed data available for the current tasks.\n\n## 💡 Suggestions:\n- Implement a function to load the saved model and scaler for making predictions.\n- Add a function to visualize the evaluation metrics, such as the confusion matrix, ROC curve, and precision-recall curve.",
+          "mode": "tasks",
+          "createdAt": 1776752154381
+        }
+      ],
+      "updatedAt": "2026-04-21T06:15:54.383Z"
+    }
+  ]
+}

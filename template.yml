@@ -1,0 +1,304 @@
+AWSTemplateFormatVersion: '2010-09-09'
+Transform: AWS::Serverless-2016-10-31
+Description: DevDesk serverless backend
+Globals:
+  Function:
+    Timeout: 10
+    Runtime: nodejs22.x
+    MemorySize: 512
+
+  Api:
+    Cors:
+      AllowMethods: "'GET,POST,PUT,DELETE,OPTIONS'"
+      AllowHeaders: "'Content-Type,Authorization,X-Amz-Date,X-Api-Key,X-Amz-Security-Token'"
+      AllowOrigin: "'*'"
+    Auth:
+      DefaultAuthorizer: CognitoAuthorizer
+      AddDefaultAuthorizerToCorsPreflight: false
+      Authorizers:
+        CognitoAuthorizer:
+          UserPoolArn: !GetAtt DevDeskUserPool.Arn
+Resources:
+  WorkspaceCrudFunction:
+    Type: AWS::Serverless::Function
+    Properties:
+      Handler: dist/functions/workspaceCrud.handler
+      CodeUri: .
+      Policies:
+        - AmazonDynamoDBFullAccess
+      Environment:
+        Variables:
+          PROJECTS_TABLE: !Ref ProjectsTable
+          SNAPSHOTS_TABLE: !Ref SnapshotsTable
+      Events:
+        Api:
+          Type: Api
+          Properties:
+            Path: /projects
+            Method: ANY
+  WorkspaceImportFunction:
+    Type: AWS::Serverless::Function
+    Properties:
+      Handler: dist/functions/workspaceImport.handler
+      CodeUri: .
+      Policies:
+        - AmazonDynamoDBFullAccess
+      Environment:
+        Variables:
+          PROJECTS_TABLE: !Ref ProjectsTable
+      Events:
+        WorkspacesApi:
+          Type: Api
+          Properties:
+            Path: /workspaces
+            Method: ANY
+        WorkspaceImportApi:
+          Type: Api
+          Properties:
+            Path: /workspaces/import
+            Method: POST
+        WorkspaceDeleteApi:
+          Type: Api
+          Properties:
+            Path: /workspaces/{id}
+            Method: ANY
+        WorkspaceFilesApi:
+          Type: Api
+          Properties:
+            Path: /workspaces/{id}/files
+            Method: PATCH
+  SnapshotFunction:
+    Type: AWS::Serverless::Function
+    Properties:
+      Handler: dist/functions/snapshot.handler
+      CodeUri: .
+      Policies:
+        - AmazonDynamoDBFullAccess
+      Environment:
+        Variables:
+          SNAPSHOTS_TABLE: !Ref SnapshotsTable
+      Events:
+        Api:
+          Type: Api
+          Properties:
+            Path: /snapshots
+            Method: ANY
+  BriefingFunction:
+    Type: AWS::Serverless::Function
+    Properties:
+      Handler: dist/functions/briefing.handler
+      CodeUri: .
+      Policies:
+        - AmazonDynamoDBFullAccess
+        - SecretsManagerReadWrite
+      Environment:
+        Variables:
+          PROJECTS_TABLE: !Ref ProjectsTable
+          SNAPSHOTS_TABLE: !Ref SnapshotsTable
+          GROQ_SECRET_NAME: !Ref GroqSecretName
+      Events:
+        Api:
+          Type: Api
+          Properties:
+            Path: /briefing
+            Method: POST
+  AiFunction:
+    Type: AWS::Serverless::Function
+    Properties:
+      Handler: dist/functions/ai.handler
+      CodeUri: .
+      Policies:
+        - AmazonDynamoDBFullAccess
+      Environment:
+        Variables:
+          PROJECTS_TABLE: !Ref ProjectsTable
+          SNAPSHOTS_TABLE: !Ref SnapshotsTable
+          GROQ_API_KEY: !Ref GroqApiKey
+          GROQ_MODEL: !Ref GroqModel
+      Events:
+        AiPostApi:
+          Type: Api
+          Properties:
+            Path: /ai
+            Method: POST
+        AiGetApi:
+          Type: Api
+          Properties:
+            Path: /ai
+            Method: GET
+        AiDeleteApi:
+          Type: Api
+          Properties:
+            Path: /ai
+            Method: DELETE
+  DevDeskUserPool:
+    Type: AWS::Cognito::UserPool
+    Properties:
+      UserPoolName: DevDeskUsers
+      Policies:
+        PasswordPolicy:
+          MinimumLength: 8
+          RequireLowercase: false
+          RequireNumbers: false
+          RequireSymbols: false
+          RequireUppercase: false
+      AutoVerifiedAttributes:
+        - email
+      UsernameAttributes:
+        - email
+      Schema:
+        - AttributeDataType: String
+          Name: email
+          Required: true
+        - AttributeDataType: String
+          Name: name
+          Required: false
+        - AttributeDataType: String
+          Name: role
+          Required: false
+
+  DevDeskUserPoolClient:
+    Type: AWS::Cognito::UserPoolClient
+    Properties:
+      UserPoolId: !Ref DevDeskUserPool
+      ClientName: DevDeskAppClient
+      GenerateSecret: false
+      ExplicitAuthFlows:
+        - ALLOW_USER_PASSWORD_AUTH
+        - ALLOW_REFRESH_TOKEN_AUTH
+        - ALLOW_USER_SRP_AUTH
+  ProjectsTable:
+    Type: AWS::DynamoDB::Table
+    Properties:
+      AttributeDefinitions:
+        - AttributeName: id
+          AttributeType: S
+      KeySchema:
+        - AttributeName: id
+          KeyType: HASH
+      BillingMode: PAY_PER_REQUEST
+  SnapshotsTable:
+    Type: AWS::DynamoDB::Table
+    Properties:
+      AttributeDefinitions:
+        - AttributeName: projectId
+          AttributeType: S
+        - AttributeName: savedAt
+          AttributeType: S
+      KeySchema:
+        - AttributeName: projectId
+          KeyType: HASH
+        - AttributeName: savedAt
+          KeyType: RANGE
+      BillingMode: PAY_PER_REQUEST
+
+  WorkspaceFilesTable:
+    Type: AWS::DynamoDB::Table
+    Properties:
+      TableName: DevDeskWorkspaceFiles
+      AttributeDefinitions:
+        - AttributeName: workspaceId
+          AttributeType: S
+        - AttributeName: path
+          AttributeType: S
+      KeySchema:
+        - AttributeName: workspaceId
+          KeyType: HASH
+        - AttributeName: path
+          KeyType: RANGE
+      BillingMode: PAY_PER_REQUEST
+  FrontendBucket:
+    Type: AWS::S3::Bucket
+    Properties:
+      WebsiteConfiguration:
+        IndexDocument: index.html
+        ErrorDocument: index.html
+      PublicAccessBlockConfiguration:
+        BlockPublicAcls: true
+        BlockPublicPolicy: true
+        IgnorePublicAcls: true
+        RestrictPublicBuckets: true
+
+  FrontendOAI:
+    Type: AWS::CloudFront::CloudFrontOriginAccessIdentity
+    Properties:
+      CloudFrontOriginAccessIdentityConfig:
+        Comment: !Sub "OAI for DevDesk frontend ${AWS::StackName}"
+
+  FrontendBucketPolicy:
+    Type: AWS::S3::BucketPolicy
+    Properties:
+      Bucket: !Ref FrontendBucket
+      PolicyDocument:
+        Statement:
+          - Action: s3:GetObject
+            Effect: Allow
+            Resource: !Sub "${FrontendBucket.Arn}/*"
+            Principal:
+              CanonicalUser: !GetAtt FrontendOAI.S3CanonicalUserId
+
+  FrontendCloudFrontDistribution:
+    Type: AWS::CloudFront::Distribution
+    Properties:
+      DistributionConfig:
+        Origins:
+          - DomainName: !GetAtt FrontendBucket.RegionalDomainName
+            Id: DevDeskFrontendOrigin
+            S3OriginConfig:
+              OriginAccessIdentity: !Sub "origin-access-identity/cloudfront/${FrontendOAI}"
+        Enabled: true
+        DefaultRootObject: index.html
+        CustomErrorResponses:
+          - ErrorCode: 404
+            ResponseCode: 200
+            ResponsePagePath: /index.html
+          - ErrorCode: 403
+            ResponseCode: 200
+            ResponsePagePath: /index.html
+        DefaultCacheBehavior:
+          AllowedMethods:
+            - GET
+            - HEAD
+            - OPTIONS
+          CachedMethods:
+            - GET
+            - HEAD
+            - OPTIONS
+          TargetOriginId: DevDeskFrontendOrigin
+          ForwardedValues:
+            QueryString: false
+            Cookies:
+              Forward: none
+          ViewerProtocolPolicy: redirect-to-https
+        ViewerCertificate:
+          CloudFrontDefaultCertificate: true
+
+Parameters:
+  GroqApiKey:
+    Type: String
+    NoEcho: true
+    Description: Groq API key used by the AI endpoint
+  GroqModel:
+    Type: String
+    Default: llama-3.3-70b-versatile
+    Description: Groq model name for project AI responses
+  GroqSecretName:
+    Type: String
+    Default: devdesk/groq
+    Description: Secrets Manager key for Groq API
+Outputs:
+  ApiUrl:
+    Description: API Gateway endpoint URL
+    Value: !Sub "https://${ServerlessRestApi}.execute-api.${AWS::Region}.amazonaws.com/Prod"
+  FrontendUrl:
+    Description: URL for the DevDesk frontend application
+    Value: !Sub "https://${FrontendCloudFrontDistribution.DomainName}"
+  FrontendBucketName:
+    Description: S3 bucket name for frontend deployment
+    Value: !Ref FrontendBucket
+  UserPoolId:
+    Description: Cognito User Pool ID
+    Value: !Ref DevDeskUserPool
+  UserPoolClientId:
+    Description: Cognito User Pool Client ID
+    Value: !Ref DevDeskUserPoolClient
